@@ -118,9 +118,9 @@ kbd{font-family:ui-monospace,Consolas,monospace;font-size:.76rem;border:1px soli
 .mopt[aria-pressed="true"]{background:var(--royal);border-color:var(--royal);color:var(--royal-ink)}
 .mhint{font-size:.82rem;color:var(--muted);margin:10px 0 0}
 .chip.sp{width:36px;align-self:stretch;border-style:dashed;background:transparent;box-shadow:none}
-.wgrp{display:flex;flex-wrap:nowrap;gap:8px;max-width:100%;min-width:0}
-.wgrp .chip{flex:0 1 66px;min-width:0;padding:10px 6px}
-.wgrp .chip .cg{width:100%;max-width:46px;height:auto}
+.wgrp{display:flex;flex-wrap:wrap;gap:8px;max-width:100%;min-width:0}
+.wgrp .chip{flex:0 0 auto;min-width:0;padding:10px 6px}
+.wgrp .chip .cg{flex:none;width:46px;height:auto}
 .empty{color:var(--muted);font-size:1.1rem}
 .go{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:18px}
 .result{margin-top:22px}
@@ -251,8 +251,8 @@ details.chart summary{cursor:pointer;font-family:var(--display);font-weight:600;
   .pad .btn{font-size:1rem;padding:10px 16px}
   .chip{padding:8px}
   .wgrp{gap:5px}
-  .wgrp .chip{flex-basis:44px;padding:7px 4px}
-  .wgrp .chip .cg{max-width:30px}
+  .wgrp .chip{padding:7px 4px}
+  .wgrp .chip .cg{width:34px}
   .chip.sp{width:24px}
   .answer{padding:20px}
   .band{padding-block:14px 64px}
