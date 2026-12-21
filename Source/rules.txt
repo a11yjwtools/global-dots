@@ -784,7 +784,6 @@
 1 [CHERISH]=$N -
 1 [CHILD]=2 -
 1 [CLEAN]=K/I -
-1 [COME]=[333 -
 1 [COMPASSION]=!"1Z -
 1 [CONGREGATION]=&XY-LLL-==== -
 1 [CONTINUE]=-3-3 -
@@ -809,14 +808,11 @@
 1 [EMPATHY]=!"1Z -
 1 [END]=E5Y -
 1 [EQUAL]=X -
-1 [ETERNITY]=;B333O333O333O -
 1 [EVE]=8'R--[O,0 -
 1 [FAIR]='FD, -
 1 [FAITH]=73G -
 1 [FALSE]=XX3XX -
 1 [FAMILY]=P-R-2 -
-1 [FEELING]=S"@ -
-1 [FEEL]=S"@ -
 1 [FIGHT]=Y3& -
 1 [FINISH]=E5Y -
 1 [FOCUS]=G& -
