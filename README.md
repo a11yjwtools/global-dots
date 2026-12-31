@@ -11,6 +11,7 @@ A website where anyone can build Global Dots cells and read them in their own la
 | `Source/symbol_meanings.json` | English meaning of multi-word keys (`HOLYSPIRIT` → `holy spirit`) | No |
 | `Languages/languages.json` | Optional: language names, or `false` to hide a language | No |
 | `Languages/<CODE>/dictionary.txt` | `English = translation` for each language | No |
+| `Source/symbol_state.json` | Automatic memory of the symbols seen, used for the New/Revised labels | No |
 | `build_site.py` | Builds `index.html` + `data.json` into `public/` | No |
 | `.github/workflows/pages.yml` | Tells GitHub to run `build_site.py` and publish the site after every change | No |
 
@@ -46,6 +47,15 @@ Dictionaries can be saved as UTF-8, UTF-16 ("Unicode" in Notepad) or Chinese GB1
 4. Generate the token, copy it, and paste it on the Owner page with the repository name (`YOUR-USERNAME/REPOSITORY-NAME`) and branch `main`.
 
 Then you can drop in files, add or edit symbols and translations, and add languages. Every change is saved to GitHub and the site rebuilds automatically. The key is stored only in your browser: never share it, and click **Sign out on this browser** on shared computers.
+
+## "New" and "Revised" labels (automatic)
+
+Every time the site is built, `build_site.py` compares the symbols in `Source/rules.txt` with the ones it saw on the previous build:
+
+- a symbol that was not there before gets a yellow **New** label;
+- a symbol whose dots changed gets a red **Revised** label.
+
+Each label stays for 30 days and then disappears by itself. You don't have to do anything: just upload the new `rules.txt`. The file `Source/symbol_state.json` is the build's memory of the symbols it has seen; the workflow saves it back to the repository after each build, so please don't edit or delete it. (If it is deleted, the next build only records the current symbols and labels nothing.) To change the 30 days, edit `SHOW_DAYS` in `build_site.py`.
 
 ## If the site doesn't update
 

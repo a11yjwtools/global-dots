@@ -32,7 +32,7 @@ import json
 import os
 import re
 import shutil
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(BASE, "public")
@@ -41,6 +41,8 @@ MEANINGS = os.path.join(BASE, "Source", "symbol_meanings.json")
 LANG_DIR = os.path.join(BASE, "Languages")
 LANGS = os.path.join(LANG_DIR, "languages.json")
 ANALYTICS = os.path.join(BASE, "Source", "analytics.json")
+STATE = os.path.join(BASE, "Source", "symbol_state.json")
+SHOW_DAYS = 30   # how long a "New" / "Revised" label stays on a symbol
 
 SPECIAL = {"HOLYSPIRIT": "holy spirit", "HOWMANY": "how many", "TIMEPASSING": "time passing",
            "JEHOVAHSWITNESSES": "Jehovah's Witnesses", "KINGDOMHALL": "Kingdom Hall"}
@@ -171,6 +173,61 @@ def write_summary(text):
             f.write(text + "\n")
 
 
+def track_changes(symbols):
+    """Compare the symbols in rules.txt with the ones seen on the previous build.
+    A symbol that was not there before is NEW; one whose dots changed is REVISED.
+    Each gets a label for SHOW_DAYS days. What was seen is remembered in Source/symbol_state.json,
+    which the GitHub workflow saves back to the repository after each build.
+    The very first build only records the current symbols (nothing is labelled)."""
+    today = os.environ.get("GD_TODAY") or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    now = datetime.strptime(today, "%Y-%m-%d")
+    until_of = lambda since: (datetime.strptime(since, "%Y-%m-%d") + timedelta(days=SHOW_DAYS)).strftime("%Y-%m-%d")
+    state = read_json(STATE, None)
+    old = state.get("symbols") if isinstance(state, dict) and isinstance(state.get("symbols"), dict) else None
+    out, added, revised = {}, [], []
+    for s in symbols:
+        w, code = s["word"], s["code"]
+        prev = old.get(w) if old is not None else None
+        entry = {"code": code}
+        if old is None:
+            pass                                             # first run: baseline only
+        elif prev is None:
+            entry.update(flag="new", since=today); added.append(w)
+        else:
+            entry.update({k: prev[k] for k in ("flag", "since") if k in prev})
+            if prev.get("code") != code:
+                if entry.get("flag") != "new":               # a symbol still labelled New stays New
+                    entry.update(flag="revised", since=today)
+                else:
+                    entry["since"] = today
+                revised.append(w)
+        if entry.get("flag"):
+            entry["until"] = until_of(entry["since"])
+            if entry["until"] <= today:                      # the month is over: back to normal
+                for k in ("flag", "since", "until"):
+                    entry.pop(k, None)
+        if entry.get("flag"):
+            s["flag"], s["flag_until"] = entry["flag"], entry["until"]
+        out[w] = entry
+    text = json.dumps({"_note": "Written automatically by build_site.py. Do not edit.", "show_days": SHOW_DAYS,
+                       "symbols": out}, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
+    try:
+        with open(STATE, "r", encoding="utf-8") as f:
+            same = f.read() == text
+    except OSError:
+        same = False
+    if not same:
+        with open(STATE, "w", encoding="utf-8") as f:
+            f.write(text)
+    if old is None:
+        report.append("- New/Revised labels: first build, current symbols recorded (nothing labelled)")
+    else:
+        n = sum(1 for e in out.values() if e.get("flag") == "new"); r = sum(1 for e in out.values() if e.get("flag") == "revised")
+        report.append(f"- New/Revised labels: {n} New and {r} Revised symbols currently labelled (each for {SHOW_DAYS} days)")
+        if added: report.append(f"- Newly detected: {', '.join(added)}")
+        if revised: report.append(f"- Revised, newly detected: {', '.join(revised)}")
+
+
 def main():
     meanings = read_json(MEANINGS, {})
     langs = discover_languages()
@@ -201,6 +258,7 @@ def main():
         elif not lang["entries"]:
             warnings.append(f"**{lang['name']}**: no `English = translation` lines were found in its dictionary.")
 
+    track_changes(symbols)
     data = {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "languages": [{"code": l["code"], "name": l["name"]} for l in langs],
             "symbols": symbols}

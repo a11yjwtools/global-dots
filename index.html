@@ -76,6 +76,14 @@ kbd{font-family:ui-monospace,Consolas,monospace;font-size:.76rem;border:1px soli
 .cg{display:inline-block;vertical-align:middle}
 .cg circle.on{fill:var(--ink)}
 .cg circle.off{fill:#D6DDEB}
+/* New (yellow) and Revised (red) symbols, shown for a month */
+.cg.flag-new circle.on{fill:#F5B800;stroke:#7A5200;stroke-width:1.2}
+.cg.flag-revised circle.on{fill:#D32F2F}
+.flagpill{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:99px;border:1px solid;white-space:nowrap;vertical-align:middle;margin-left:6px}
+.flagpill.new{background:#FFF1C2;color:#5A3B00;border-color:#C98F00}
+.flagpill.revised{background:#FDECEA;color:#A8201A;border-color:#D32F2F}
+.sym .flagrow{margin-bottom:4px}
+.sym .flagrow .flagpill{margin-left:0}
 .cells{display:inline-flex;gap:8px;flex-wrap:wrap;align-items:center}
 .sym .art .cells{gap:14px}
 
@@ -503,19 +511,19 @@ function cellSVG(ch, size = 22) {
   return `<svg class="cg" width="${w.toFixed(0)}" height="${h}" viewBox="0 0 ${w.toFixed(1)} ${h}" aria-hidden="true">${c}</svg>`;
 }
 // All cells of a symbol drawn as ONE picture, so it never breaks onto two lines; it shrinks to fit narrow cards.
-function cellsLineSVG(code, size) {
+function cellsLineSVG(code, size, flag) {
   const w = size * 0.86, gap = size * 0.34, r = size * 0.12, h = size, n = code.length, W = n * w + (n - 1) * gap;
   let c = '';
   [...code].forEach((ch, k) => {
     const m = toMask(ch), x0 = k * (w + gap), xs = [x0 + w * 0.26, x0 + w * 0.74], ys = [h * 0.14, h * 0.5, h * 0.86];
     for (let i = 0; i < 6; i++) c += `<circle cx="${xs[i < 3 ? 0 : 1].toFixed(1)}" cy="${ys[i % 3].toFixed(1)}" r="${r.toFixed(1)}" class="${m >= 0 && (m & (1 << i)) ? 'on' : 'off'}"/>`;
   });
-  return `<svg class="cg line" width="${W.toFixed(0)}" height="${h}" viewBox="0 0 ${W.toFixed(1)} ${h}" aria-hidden="true">${c}</svg>`;
+  return `<svg class="cg line${flag ? ' flag-' + flag : ''}" width="${W.toFixed(0)}" height="${h}" viewBox="0 0 ${W.toFixed(1)} ${h}" aria-hidden="true">${c}</svg>`;
 }
 const cellsSVG = (s, size) => `<span class="cells">${[...s].map(ch => cellSVG(ch, size)).join('')}</span>`;
 
 // ================= files → symbols =================
-const PATHS = { rules: 'Source/rules.txt', meanings: 'Source/symbol_meanings.json', langs: 'Languages/languages.json', dict: c => `Languages/${(F.folders && F.folders[c]) || c}/dictionary.txt` };
+const PATHS = { rules: 'Source/rules.txt', meanings: 'Source/symbol_meanings.json', state: 'Source/symbol_state.json', langs: 'Languages/languages.json', dict: c => `Languages/${(F.folders && F.folders[c]) || c}/dictionary.txt` };
 const KNOWN_NAMES = { S: 'Spanish', P: 'Portuguese', F: 'French', G: 'German', I: 'Italian', ZH: 'Chinese', CH: 'Chinese', CHS: 'Chinese', CN: 'Chinese', JA: 'Japanese', KO: 'Korean', RU: 'Russian', AR: 'Arabic', HI: 'Hindi' };
 const SECTION_END = '# These rules creates the space';
 const RULE_RE = /^1 \[([^\]]+)\]=(.*)$/;
@@ -626,6 +634,11 @@ const gh = {
 // ================= data loading =================
 let F = { rules: '', meanings: {}, langs: {}, json: {}, folders: {}, dicts: {} };
 let symbols = [], languages = [], canEdit = false;
+// "New" / "Revised" labels are worked out by build_site.py; they switch off by themselves on the flag_until date
+const flagActive = s => (s.flag && s.flag_until && Date.now() < Date.parse(s.flag_until)) ? s.flag : '';
+const flagLabel = f => t(f === 'new' ? 'flag_new' : 'flag_revised');
+const flagPill = f => f ? `<span class="flagpill ${f}">${esc(flagLabel(f))}</span>` : '';
+const flagOf = syms => { for (const s of syms) { const f = flagActive(s); if (f) return f; } return ''; };
 async function readPublic(p) { const r = await fetch(p + '?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error(`Could not load ${p} (${r.status}).`); return r.text(); }
 async function readOwner(p) { const f = await gh.get(p); if (!f) throw new Error(`${p} is missing in the repository.`); return f.text; }
 async function loadPublic() {
@@ -641,7 +654,7 @@ async function loadAll() {
   if (!canEdit) return loadPublic();
   const read = readOwner;
   const listing = gh.call('GET', `/repos/${gh.cfg.repo}/contents/Languages?ref=${encodeURIComponent(gh.cfg.branch)}`);
-  const [rules, langsT, meaningsT, items] = await Promise.all([read(PATHS.rules), read(PATHS.langs).catch(() => '{}'), read(PATHS.meanings).catch(() => '{}'), listing]);
+  const [rules, langsT, meaningsT, items, stT] = await Promise.all([read(PATHS.rules), read(PATHS.langs).catch(() => '{}'), read(PATHS.meanings).catch(() => '{}'), listing, read(PATHS.state).catch(() => '{}')]);
   let json = {}; try { json = JSON.parse(langsT || '{}'); } catch (e) {}
   const meanings = JSON.parse(meaningsT || '{}');
   const dicts = {}, langs = {}, folders = {};
@@ -653,6 +666,7 @@ async function loadAll() {
   }));
   F = { rules, langs, json, folders, meanings, dicts };
   symbols = buildSymbols(F);
+  try { const st = (JSON.parse(stT || '{}').symbols) || {}; symbols.forEach(x => { const e = st[x.word]; if (e && e.flag && e.code === x.code) { x.flag = e.flag; x.flag_until = e.until; } }); } catch (e) {}
   languages = Object.entries(langs).map(([code, name]) => ({ code, name }));
   renderAll();
 }
@@ -722,7 +736,7 @@ const STR = {
     copy_tx: 'Copy translation', copied: 'Copied',
     search_label: 'Search by word, translation or dot numbers', search_ph: 'love, amor, 123456',
     show: 'Show', f_all: 'All symbols', f_missing: 'Missing translation', f_done: 'Translated',
-    count: '{a} of {b} symbols', no_tr: 'No translation yet', use_in_tx: 'Use in Translate', no_match: 'No symbols match that search.',
+    count: '{a} of {b} symbols', no_tr: 'No translation yet', use_in_tx: 'Use in Translate', no_match: 'No symbols match that search.', flag_new: 'New', flag_revised: 'Revised',
     foot: '{s} symbols · {l} languages', blank_dict: 'Blank dictionary for a new language', anon: 'Visits are counted anonymously, without cookies',
     load_err: 'The symbols could not be loaded. Please try again later.', file_err: 'Open this page from its website link to see the symbols.',
     start_here: 'Start here', how_title: 'How Global Dots works',
@@ -763,7 +777,7 @@ const STR = {
     copy_tx: 'Copiar traducción', copied: 'Copiado',
     search_label: 'Buscar por palabra, traducción o números de puntos', search_ph: 'amor, love, 123456',
     show: 'Mostrar', f_all: 'Todos los símbolos', f_missing: 'Sin traducción', f_done: 'Traducidos',
-    count: '{a} de {b} símbolos', no_tr: 'Sin traducción aún', use_in_tx: 'Usar en Traducir', no_match: 'Ningún símbolo coincide con la búsqueda.',
+    count: '{a} de {b} símbolos', no_tr: 'Sin traducción aún', use_in_tx: 'Usar en Traducir', no_match: 'Ningún símbolo coincide con la búsqueda.', flag_new: 'Nuevo', flag_revised: 'Revisado',
     foot: '{s} símbolos · {l} idiomas', blank_dict: 'Diccionario en blanco para un idioma nuevo', anon: 'Las visitas se cuentan de forma anónima, sin cookies',
     load_err: 'No se pudieron cargar los símbolos. Inténtelo más tarde.', file_err: 'Abra esta página desde su enlace web para ver los símbolos.',
     start_here: 'Empiece aquí', how_title: 'Cómo funciona Global Dots',
@@ -804,7 +818,7 @@ const STR = {
     copy_tx: 'Copiar tradução', copied: 'Copiado',
     search_label: 'Buscar por palavra, tradução ou números dos pontos', search_ph: 'amor, love, 123456',
     show: 'Mostrar', f_all: 'Todos os símbolos', f_missing: 'Sem tradução', f_done: 'Traduzidos',
-    count: '{a} de {b} símbolos', no_tr: 'Sem tradução ainda', use_in_tx: 'Usar em Traduzir', no_match: 'Nenhum símbolo corresponde à busca.',
+    count: '{a} de {b} símbolos', no_tr: 'Sem tradução ainda', use_in_tx: 'Usar em Traduzir', no_match: 'Nenhum símbolo corresponde à busca.', flag_new: 'Novo', flag_revised: 'Revisado',
     foot: '{s} símbolos · {l} idiomas', blank_dict: 'Dicionário em branco para um novo idioma', anon: 'As visitas são contadas de forma anônima, sem cookies',
     load_err: 'Não foi possível carregar os símbolos. Tente novamente mais tarde.', file_err: 'Abra esta página pelo link do site para ver os símbolos.',
     start_here: 'Comece aqui', how_title: 'Como funciona o Global Dots',
@@ -845,7 +859,7 @@ const STR = {
     copy_tx: '复制译文', copied: '已复制',
     search_label: '按单词、译文或点位编号搜索', search_ph: '爱, love, 123456',
     show: '显示', f_all: '全部符号', f_missing: '缺少翻译', f_done: '已翻译',
-    count: '共 {b} 个符号，显示 {a} 个', no_tr: '尚无翻译', use_in_tx: '用于翻译', no_match: '没有符合搜索条件的符号。',
+    count: '共 {b} 个符号，显示 {a} 个', no_tr: '尚无翻译', use_in_tx: '用于翻译', no_match: '没有符合搜索条件的符号。', flag_new: '新', flag_revised: '已修订',
     foot: '{s} 个符号 · {l} 种语言', blank_dict: '新语言的空白词典', anon: '访问以匿名方式统计，不使用 Cookie',
     load_err: '无法加载符号，请稍后再试。', file_err: '请通过网站链接打开此页面以查看符号。',
     start_here: '从这里开始', how_title: 'Global Dots 的原理',
@@ -994,7 +1008,8 @@ function translateNow() {
     if (s.syms && s.syms.length > 1) { const pick = Math.min(choice[si] || 0, s.syms.length - 1); shown += `<span class="alts"> (${s.syms.filter((_, k) => k !== pick).map(x => esc(vern(x, lang).text)).join(' / ')})</span>`; }
     sentence += (sentence && !isP && ui !== 'zh' ? ' ' : '') + shown;
     const vtext = s.syms ? s.syms.map(x => { const v = vern(x, lang); return v.ok ? esc(v.text) : `<i style="color:var(--warn)">${esc(x.english)}</i>`; }).join(' / ') : esc(piece);
-    rows += `<tr><td class="tcell">${cellsLineSVG(s.code, 36)}</td>${ui !== 'en' ? `<td><b>${vtext}</b></td>` : ''}<td>${en}</td></tr>`;
+    const fl = s.syms ? flagOf(s.syms) : '';
+    rows += `<tr><td class="tcell">${cellsLineSVG(s.code, 36, fl)}</td>${ui !== 'en' ? `<td><b>${vtext}</b></td>` : ''}<td>${en}${flagPill(fl)}</td></tr>`;
   });
   let notes = '';
   if (ui !== 'en' && lang === 'E') notes += `<p class="note warn">${t('note_nodict')}</p>`;
@@ -1039,12 +1054,13 @@ function renderBrowse() {
   });
   $('count').textContent = t('count', { a: list.length, b: all.length });
   $('grid').innerHTML = list.map(g => {
+    const fl = flagOf(g.syms);
     const meanings = g.syms.map(s => {
       const v = vern(s, lang);
       return `<div class="mean"><div class="en">${esc(s.english)}</div>${lang !== 'E' && s.category !== 'punctuation' ? `<div class="vn ${v.ok ? '' : 'miss'}">${v.ok ? esc(v.text) : t('no_tr')}</div>` : ''}</div>`;
     }).join(`<div class="mor">${t('or')}</div>`);
     const edits = canEdit ? g.syms.map(s => `<button class="btn small ghost" data-edit="${esc(s.id)}">Edit${g.syms.length > 1 ? ': ' + esc(s.english) : ''}</button>`).join('') : '';
-    return `<article class="sym${g.code.length > 6 ? ' wide' : ''}"><div class="art">${cellsLineSVG(g.code, 44)}</div><div class="body">${meanings}
+    return `<article class="sym${g.code.length > 6 ? ' wide' : ''}"><div class="art">${cellsLineSVG(g.code, 44, fl)}</div><div class="body">${fl ? `<div class="flagrow">${flagPill(fl)}</div>` : ''}${meanings}
       <div class="acts"><button class="btn small" data-use="${esc(g.code)}">${t('use_in_tx')}</button>${edits}</div></div></article>`;
   }).join('') || `<p class="count">${t('no_match')}</p>`;
 }
