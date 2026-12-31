@@ -759,7 +759,7 @@
 1 [ANGEL]=F=D -
 1 [ANGER]=GZ! -
 1 [ANGRY]=GZ! -
-1 [ANIMAL]=@63Q -
+1 [ANIMAL]=]34A -
 1 [ANALYZE]=G(64 -
 1 [ANXIOUS]=GA'A' -
 1 [ASSEMBLY HALL]=PCC?-==== -
@@ -818,7 +818,7 @@
 1 [FOCUS]=G& -
 1 [FOOD]=33G -
 1 [FOREVER]=;B333O333O -
-1 [FORGET]=G<'' -
+
 1 [FORGIVE]=!//I -
 1 [FORGIVENESS]=!//I -
 1 [FRIENDSHIP]=_"_ -
@@ -833,7 +833,7 @@
 1 [GRATITUDE]=!I -
 1 [GROUP]=&XY -
 1 [HANNAH]=8'R,><',0 -
-1 [HAPPY]=GC<> -
+1 [HAPPY]=G<> -
 1 [HEALTHY]=H=J -
 1 [HEAVEN]=--CEIC -
 1 [HELP]=G-=- -
@@ -920,9 +920,9 @@
 1 [RICH]=K#. -
 1 [RULER]=()() -
 1 [RULE]=()() -
-1 [SAD]=GCS: -
+1 [SAD]=GS: -
 1 [SAME]=X -
-1 [SATAN]=E35P -
+1 [SATAN]=4-93 -
 1 [SAY]=G33 -
 1 [SEE]=G@-A -
 1 [SEND]=(ICA -
