@@ -725,14 +725,8 @@
   "YOUNG": {
    "code": "@QI"
   },
-  "^": {
-   "code": "3333333333333333333333333333333333"
-  },
   "¿": {
    "code": "5I"
-  },
-  "÷": {
-   "code": "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
   }
  }
 }
