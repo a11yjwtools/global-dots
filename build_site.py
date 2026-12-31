@@ -45,7 +45,9 @@ STATE = os.path.join(BASE, "Source", "symbol_state.json")
 SHOW_DAYS = 30   # how long a "New" / "Revised" label stays on a symbol
 
 SPECIAL = {"HOLYSPIRIT": "holy spirit", "HOWMANY": "how many", "TIMEPASSING": "time passing",
-           "JEHOVAHSWITNESSES": "Jehovah's Witnesses", "KINGDOMHALL": "Kingdom Hall"}
+           "JEHOVAHSWITNESSES": "Jehovah's Witnesses", "KINGDOMHALL": "Kingdom Hall",
+           "JEHOVAH’S WITNESSES": "Jehovah's Witnesses", "JEHOVAH'S WITNESSES": "Jehovah's Witnesses",
+           "KINGDOM HALL": "Kingdom Hall", "ASSEMBLY HALL": "Assembly Hall"}
 PROPER = {"JEHOVAH", "JESUS", "ADAM", "EVE", "SATAN", "TIMOTHY", "REVELATION", "BIBLE",
           "HEAVEN", "PARADISE"}
 KNOWN_NAMES = {"S": "Spanish", "P": "Portuguese", "F": "French", "G": "German", "I": "Italian",
@@ -82,7 +84,8 @@ def read_json(path, default):
 
 
 def is_word(w):
-    return bool(re.fullmatch(r"[A-Z0-9]+", w))
+    """A word key is letters/digits, and may be a compound with spaces, hyphens or an apostrophe (HOW MANY, DO-WHAT, JEHOVAH’S WITNESSES)."""
+    return bool(re.fullmatch(r"[A-Z0-9][A-Z0-9 '’\-]*", w)) and bool(re.search(r"[A-Z]", w))
 
 
 def default_english(w):
@@ -90,7 +93,7 @@ def default_english(w):
         return w
     if w in SPECIAL:
         return SPECIAL[w]
-    return w.capitalize() if w in PROPER else w.lower()
+    return " ".join(x.capitalize() if x in PROPER else x.lower() for x in w.split(" "))
 
 
 def read_rules():
@@ -234,7 +237,7 @@ def main():
     symbols = []
     for word, code in read_rules():
         info = meanings.get(word, {})
-        category = info.get("category") or ("word" if is_word(word) and not word.isdigit() else "punctuation")   # 0-9 are numbers, not words
+        category = info.get("category") or ("word" if is_word(word) else "punctuation")   # 0-9 are numbers, not words (is_word needs a letter)
         english = info.get("english") or default_english(word)
         symbols.append({"word": word, "code": code, "english": english, "category": category, "tr": {}})
 

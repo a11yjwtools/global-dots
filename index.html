@@ -499,11 +499,12 @@ const $ = id => document.getElementById(id);
 const normCode = s => String(s || '').toUpperCase().replace(/[^ -_]/g, '').replace(/ /g, '');
 const slug = w => String(w).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || ('u' + [...String(w)].map(c => c.codePointAt(0).toString(16)).join('-'));
 const idFor = (word, cat) => cat === 'punctuation' ? 'p-' + [...String(word)].map(c => c.codePointAt(0).toString(16)).join('-') : slug(word);
-const isWord = w => /^[A-Z0-9]+$/.test(w) && !/^[0-9]+$/.test(w);   // 0-9 are numbers, not words
+const isWord = w => /^[A-Z0-9][A-Z0-9 '’\-]*$/.test(w) && /[A-Z]/.test(w);   // letters/digits, compounds allowed (HOW MANY, DO-WHAT); 0-9 alone are numbers, not words
 let DIGITS = { A: '1', B: '2', C: '3', D: '4', E: '5', F: '6', G: '7', H: '8', I: '9', J: '0' };   // replaced by the digit rules in rules.txt (see buildDigits)
-const SPECIAL = { HOLYSPIRIT: 'holy spirit', HOWMANY: 'how many', TIMEPASSING: 'time passing', JEHOVAHSWITNESSES: "Jehovah's Witnesses", KINGDOMHALL: 'Kingdom Hall' };
+const SPECIAL = { HOLYSPIRIT: 'holy spirit', HOWMANY: 'how many', TIMEPASSING: 'time passing', JEHOVAHSWITNESSES: "Jehovah's Witnesses", KINGDOMHALL: 'Kingdom Hall',
+  'JEHOVAH’S WITNESSES': "Jehovah's Witnesses", "JEHOVAH'S WITNESSES": "Jehovah's Witnesses", 'KINGDOM HALL': 'Kingdom Hall', 'ASSEMBLY HALL': 'Assembly Hall' };
 const PROPER = ['JEHOVAH', 'JESUS', 'ADAM', 'EVE', 'SATAN', 'TIMOTHY', 'REVELATION', 'BIBLE', 'HEAVEN', 'PARADISE'];
-const defaultEnglish = w => !isWord(w) ? w : SPECIAL[w] || (PROPER.includes(w) ? w[0] + w.slice(1).toLowerCase() : w.toLowerCase());
+const defaultEnglish = w => !isWord(w) ? w : SPECIAL[w] || w.split(' ').map(x => PROPER.includes(x) ? x[0] + x.slice(1).toLowerCase() : x.toLowerCase()).join(' ');
 
 function cellSVG(ch, size = 22) {
   const m = toMask(ch), r = size * 0.12, w = size * 0.86, h = size;
