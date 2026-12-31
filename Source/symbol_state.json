@@ -72,10 +72,16 @@
    "code": "?"
   },
   "ABRAHAM": {
-   "code": "8'P73G,0"
+   "code": "8'P'73G,0",
+   "flag": "revised",
+   "since": "2026-12-31",
+   "until": "2027-01-30"
   },
   "ADAM": {
-   "code": "8'P--[O,0"
+   "code": "8'P'--[O,0",
+   "flag": "revised",
+   "since": "2026-12-31",
+   "until": "2027-01-30"
   },
   "AGAINST": {
    "code": "Y3&"
@@ -117,7 +123,10 @@
    "code": "G33?"
   },
   "ASSEMBLY HALL": {
-   "code": "PCC?-===="
+   "code": "PCC?====",
+   "flag": "revised",
+   "since": "2026-12-31",
+   "until": "2027-01-30"
   },
   "BAD": {
    "code": "E'"
@@ -138,7 +147,10 @@
    "code": "&9I"
   },
   "BETHEL": {
-   "code": "PCC?-===="
+   "code": "PCC?====",
+   "flag": "revised",
+   "since": "2026-12-31",
+   "until": "2027-01-30"
   },
   "BIBLE": {
    "code": "E-I="
@@ -183,7 +195,10 @@
    "code": "!\"1Z"
   },
   "CONGREGATION": {
-   "code": "&XY-LLL-===="
+   "code": "&XY====",
+   "flag": "revised",
+   "since": "2026-12-31",
+   "until": "2027-01-30"
   },
   "CONTINUE": {
    "code": "-3-3"
@@ -195,7 +210,10 @@
    "code": "8"
   },
   "DAVID": {
-   "code": "8'PG3IE3IE,0"
+   "code": "8'P'G3IE3IE,0",
+   "flag": "revised",
+   "since": "2026-12-31",
+   "until": "2027-01-30"
   },
   "DAY": {
    "code": ";B9C5"
@@ -230,9 +248,6 @@
   "DIFFERENT": {
    "code": "WXR"
   },
-  "DIRTY": {
-   "code": "**5"
-  },
   "DO": {
    "code": "GVV"
   },
@@ -255,7 +270,10 @@
    "code": "X"
   },
   "EVE": {
-   "code": "8'R--[O,0"
+   "code": "8'R'--[O,0",
+   "flag": "revised",
+   "since": "2026-12-31",
+   "until": "2027-01-30"
   },
   "FAIR": {
    "code": "'FD,"
@@ -324,7 +342,10 @@
    "code": "&XY"
   },
   "HANNAH": {
-   "code": "8'R,><',0"
+   "code": "8'R',><',0",
+   "flag": "revised",
+   "since": "2026-12-31",
+   "until": "2027-01-30"
   },
   "HAPPY": {
    "code": "G<>",
@@ -381,7 +402,10 @@
    "code": "===="
   },
   "JEHOVAH’S WITNESSES": {
-   "code": "LLL-===="
+   "code": "LLL====",
+   "flag": "revised",
+   "since": "2026-12-31",
+   "until": "2027-01-30"
   },
   "JESUS": {
    "code": "K==="
@@ -399,7 +423,10 @@
    "code": "--()()"
   },
   "KINGDOM HALL": {
-   "code": "PCC?-===="
+   "code": "PCC?====",
+   "flag": "revised",
+   "since": "2026-12-31",
+   "until": "2027-01-30"
   },
   "KNOW": {
    "code": "GC="
@@ -672,7 +699,10 @@
    "code": "LGCCO"
   },
   "TEMPLE": {
-   "code": "PCC?-===="
+   "code": "PCC?====",
+   "flag": "revised",
+   "since": "2026-12-31",
+   "until": "2027-01-30"
   },
   "THANK": {
    "code": "!I"
