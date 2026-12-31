@@ -1,0 +1,729 @@
+{
+ "_note": "Written automatically by build_site.py. Do not edit.",
+ "show_days": 30,
+ "symbols": {
+  "-": {
+   "code": "3"
+  },
+  ":": {
+   "code": "K"
+  },
+  "?": {
+   "code": "?"
+  },
+  "ABRAHAM": {
+   "code": "8'P73G,0"
+  },
+  "ADAM": {
+   "code": "8'P--[O,0"
+  },
+  "AGAINST": {
+   "code": "Y3&"
+  },
+  "ALIVE": {
+   "code": "::SS"
+  },
+  "ALL": {
+   "code": "&XXXY"
+  },
+  "ALWAYS": {
+   "code": ";B&XXXY"
+  },
+  "ANALYZE": {
+   "code": "G(64"
+  },
+  "AND": {
+   "code": "\"WR1"
+  },
+  "ANGEL": {
+   "code": "F=D"
+  },
+  "ANGER": {
+   "code": "GZ!"
+  },
+  "ANGRY": {
+   "code": "GZ!"
+  },
+  "ANIMAL": {
+   "code": "@63Q"
+  },
+  "ANXIOUS": {
+   "code": "GA'A'"
+  },
+  "ASK": {
+   "code": "G33?"
+  },
+  "ASSEMBLY HALL": {
+   "code": "PCC?-===="
+  },
+  "BAD": {
+   "code": "E'"
+  },
+  "BAPTISM": {
+   "code": "59L59"
+  },
+  "BAPTIZE": {
+   "code": "59L59"
+  },
+  "BEAUTIFUL": {
+   "code": "@!ZA"
+  },
+  "BEGIN": {
+   "code": "&9I"
+  },
+  "BEGINNING": {
+   "code": "&9I"
+  },
+  "BETHEL": {
+   "code": "PCC?-===="
+  },
+  "BIBLE": {
+   "code": "E-I="
+  },
+  "BIRTH": {
+   "code": "R-9"
+  },
+  "BLESS": {
+   "code": "=EE"
+  },
+  "BLESSING": {
+   "code": "=EE"
+  },
+  "BOOK": {
+   "code": "E-I"
+  },
+  "BORN": {
+   "code": "R-9"
+  },
+  "BOY": {
+   "code": "6"
+  },
+  "BUILDING": {
+   "code": "PCC?"
+  },
+  "CAN": {
+   "code": "3["
+  },
+  "CHANGE": {
+   "code": "FE0"
+  },
+  "CHERISH": {
+   "code": "$N"
+  },
+  "CHILD": {
+   "code": "2"
+  },
+  "CLEAN": {
+   "code": "K/I"
+  },
+  "COMPASSION": {
+   "code": "!\"1Z"
+  },
+  "CONGREGATION": {
+   "code": "&XY-LLL-===="
+  },
+  "CONTINUE": {
+   "code": "-3-3"
+  },
+  "COURAGEOUS": {
+   "code": "H=J"
+  },
+  "DAUGHTER": {
+   "code": "8"
+  },
+  "DAVID": {
+   "code": "8'PG3IE3IE,0"
+  },
+  "DAY": {
+   "code": ";B9C5"
+  },
+  "DEAD": {
+   "code": "_-'"
+  },
+  "DEATH": {
+   "code": "_-'"
+  },
+  "DECIDE": {
+   "code": "GC\\\\"
+  },
+  "DECISION": {
+   "code": "GC\\\\"
+  },
+  "DECLINE": {
+   "code": "=7-"
+  },
+  "DESTROY": {
+   "code": "F_-'"
+  },
+  "DEVIL": {
+   "code": "E35P"
+  },
+  "DIE": {
+   "code": "_-'"
+  },
+  "DIFFERENT": {
+   "code": "WXR"
+  },
+  "DIRTY": {
+   "code": "**5"
+  },
+  "DO": {
+   "code": "GVV"
+  },
+  "DO-WHAT": {
+   "code": "?GVV"
+  },
+  "EARTH": {
+   "code": "--[O"
+  },
+  "EAT": {
+   "code": "33G"
+  },
+  "EMPATHY": {
+   "code": "!\"1Z"
+  },
+  "END": {
+   "code": "E5Y"
+  },
+  "EQUAL": {
+   "code": "X"
+  },
+  "EVE": {
+   "code": "8'R--[O,0"
+  },
+  "FAIR": {
+   "code": "'FD,"
+  },
+  "FAITH": {
+   "code": "73G"
+  },
+  "FALSE": {
+   "code": "XX3XX"
+  },
+  "FAMILY": {
+   "code": "P-R-2"
+  },
+  "FIGHT": {
+   "code": "Y3&"
+  },
+  "FINISH": {
+   "code": "E5Y"
+  },
+  "FOCUS": {
+   "code": "G&"
+  },
+  "FOOD": {
+   "code": "33G"
+  },
+  "FOREVER": {
+   "code": ";B333O333O"
+  },
+  "FORGET": {
+   "code": "G<''"
+  },
+  "FORGIVE": {
+   "code": "!//I"
+  },
+  "FORGIVENESS": {
+   "code": "!//I"
+  },
+  "FRIEND": {
+   "code": "_\"_"
+  },
+  "FRIENDSHIP": {
+   "code": "_\"_"
+  },
+  "FRUIT": {
+   "code": "C?PCE7"
+  },
+  "FUTURE": {
+   "code": ";B333O"
+  },
+  "GIRL": {
+   "code": "8"
+  },
+  "GIVE": {
+   "code": "G-3C"
+  },
+  "GO": {
+   "code": "333O"
+  },
+  "GOD": {
+   "code": "GGGG"
+  },
+  "GOOD": {
+   "code": "9A"
+  },
+  "GRATITUDE": {
+   "code": "!I"
+  },
+  "GROUP": {
+   "code": "&XY"
+  },
+  "HANNAH": {
+   "code": "8'R,><',0"
+  },
+  "HAPPY": {
+   "code": "GC<>"
+  },
+  "HEALTHY": {
+   "code": "H=J"
+  },
+  "HEAVEN": {
+   "code": "--CEIC"
+  },
+  "HELP": {
+   "code": "G-=-"
+  },
+  "HOLY SPIRIT": {
+   "code": "H=JEE"
+  },
+  "HOME": {
+   "code": "PCC?"
+  },
+  "HONOR": {
+   "code": "G3III"
+  },
+  "HOUSE": {
+   "code": "PCC?"
+  },
+  "HOW MANY": {
+   "code": "?#"
+  },
+  "I": {
+   "code": "L["
+  },
+  "IDOL": {
+   "code": "0101J"
+  },
+  "IF": {
+   "code": "77["
+  },
+  "ILLUSTRATION": {
+   "code": "&9IE5Y"
+  },
+  "IMAGE": {
+   "code": "0101J"
+  },
+  "IMPROVE": {
+   "code": "-7="
+  },
+  "INFORM": {
+   "code": "G33HH"
+  },
+  "JEHOVAH": {
+   "code": "===="
+  },
+  "JEHOVAH’S WITNESSES": {
+   "code": "LLL-===="
+  },
+  "JESUS": {
+   "code": "K==="
+  },
+  "JUSTICE": {
+   "code": "'FD,"
+  },
+  "KILL": {
+   "code": "F_-'"
+  },
+  "KING": {
+   "code": "()()"
+  },
+  "KINGDOM": {
+   "code": "--()()"
+  },
+  "KINGDOM HALL": {
+   "code": "PCC?-===="
+  },
+  "KNOW": {
+   "code": "GC="
+  },
+  "LATER": {
+   "code": ";B;B;B"
+  },
+  "LAW": {
+   "code": "C3-"
+  },
+  "LEADER": {
+   "code": "()()"
+  },
+  "LEARN": {
+   "code": "GCC["
+  },
+  "LIFE": {
+   "code": "::SS"
+  },
+  "LISTEN": {
+   "code": "G&"
+  },
+  "LIVE": {
+   "code": "::SS"
+  },
+  "LONG AGO": {
+   "code": ";B[333"
+  },
+  "LOVE": {
+   "code": "$N"
+  },
+  "MAKE": {
+   "code": "GE37"
+  },
+  "MAN": {
+   "code": "P"
+  },
+  "MARRIAGE": {
+   "code": "P-R"
+  },
+  "ME": {
+   "code": "L["
+  },
+  "MEAN": {
+   "code": "X"
+  },
+  "MEANING": {
+   "code": "X"
+  },
+  "MEETING": {
+   "code": "(-(-("
+  },
+  "MEMORY": {
+   "code": "GCYY"
+  },
+  "MESSAGE": {
+   "code": "&9IE5Y"
+  },
+  "MISSIONARY": {
+   "code": "LG33HH"
+  },
+  "MONEY": {
+   "code": "K#."
+  },
+  "MONTH": {
+   "code": ";BK."
+  },
+  "NAME": {
+   "code": "8---0"
+  },
+  "NEW": {
+   "code": "@QI"
+  },
+  "NO": {
+   "code": "IE'"
+  },
+  "NOW": {
+   "code": ";B1"
+  },
+  "NUMBER": {
+   "code": "#"
+  },
+  "OBEY": {
+   "code": "GS"
+  },
+  "OLD": {
+   "code": ",(5"
+  },
+  "PAIN": {
+   "code": ":\""
+  },
+  "PARABLE": {
+   "code": "&9IE5Y"
+  },
+  "PARADISE": {
+   "code": "--[O@!ZA"
+  },
+  "PAST": {
+   "code": ";B[333"
+  },
+  "PAY ATTENTION": {
+   "code": "G&"
+  },
+  "PEACE": {
+   "code": ",-95-'"
+  },
+  "PEOPLE": {
+   "code": "LLL"
+  },
+  "PERFECT": {
+   "code": "&3[O3Y"
+  },
+  "PERSON": {
+   "code": "L"
+  },
+  "PICTURE": {
+   "code": "K7."
+  },
+  "PIONEER": {
+   "code": "LG33HH"
+  },
+  "PLACE": {
+   "code": "--"
+  },
+  "POSSIBLE": {
+   "code": "3["
+  },
+  "POWER": {
+   "code": "H=J"
+  },
+  "PRAY": {
+   "code": ",><'"
+  },
+  "PREACH": {
+   "code": "G33HH"
+  },
+  "PREACHER": {
+   "code": "LG33HH"
+  },
+  "PROGRESS": {
+   "code": "-7="
+  },
+  "PROMISE": {
+   "code": "G33&Y"
+  },
+  "PROPHECY": {
+   "code": "G33&Y"
+  },
+  "PROPHESY": {
+   "code": "G33&Y"
+  },
+  "PROPHET": {
+   "code": "LG33&Y"
+  },
+  "PROTECT": {
+   "code": "M64%"
+  },
+  "PUBLISHER": {
+   "code": "LG33HH"
+  },
+  "RELY": {
+   "code": "73G"
+  },
+  "REMEMBER": {
+   "code": "GCYY"
+  },
+  "REPENT": {
+   "code": "!S:"
+  },
+  "RESPECT": {
+   "code": "G3III"
+  },
+  "RESURRECT": {
+   "code": ",-6SL"
+  },
+  "RESURRECTION": {
+   "code": ",-6SL"
+  },
+  "RICH": {
+   "code": "K#."
+  },
+  "RICHES": {
+   "code": "K#."
+  },
+  "RULE": {
+   "code": "()()"
+  },
+  "RULER": {
+   "code": "()()"
+  },
+  "SAD": {
+   "code": "GCS:"
+  },
+  "SAME": {
+   "code": "X"
+  },
+  "SATAN": {
+   "code": "E35P"
+  },
+  "SAY": {
+   "code": "G33"
+  },
+  "SEE": {
+   "code": "G@-A"
+  },
+  "SEND": {
+   "code": "(ICA"
+  },
+  "SICK": {
+   "code": ",9=5'"
+  },
+  "SIN": {
+   "code": "C:"
+  },
+  "SING": {
+   "code": "G3IE3IE"
+  },
+  "SLEEP": {
+   "code": "7-0"
+  },
+  "SON": {
+   "code": "6"
+  },
+  "SONG": {
+   "code": "G3IE3IE"
+  },
+  "SOON": {
+   "code": ";B5"
+  },
+  "SORRY": {
+   "code": "!S:"
+  },
+  "SPEAK": {
+   "code": "G33"
+  },
+  "START": {
+   "code": "&9I"
+  },
+  "STOP": {
+   "code": "E5Y"
+  },
+  "STORY": {
+   "code": "&9IE5Y"
+  },
+  "STRESS": {
+   "code": "GA'A'"
+  },
+  "STRONG": {
+   "code": "H=J"
+  },
+  "STUDY": {
+   "code": "G(64"
+  },
+  "SUFFER": {
+   "code": ":\""
+  },
+  "SUPPORT": {
+   "code": "G-=-"
+  },
+  "TEACH": {
+   "code": "GCCO"
+  },
+  "TEACHER": {
+   "code": "LGCCO"
+  },
+  "TEMPLE": {
+   "code": "PCC?-===="
+  },
+  "THANK": {
+   "code": "!I"
+  },
+  "THANK YOU": {
+   "code": "!I"
+  },
+  "THINK": {
+   "code": "G@@@"
+  },
+  "THOUGHT": {
+   "code": "G@@@"
+  },
+  "TIME": {
+   "code": ";B"
+  },
+  "TIME PASS": {
+   "code": ";B;B;B"
+  },
+  "TO": {
+   "code": "O"
+  },
+  "TOGETHER": {
+   "code": "\"WR1"
+  },
+  "TREE": {
+   "code": "C?PC"
+  },
+  "TRUE": {
+   "code": "=333="
+  },
+  "TRUST": {
+   "code": "73G"
+  },
+  "TRUTH": {
+   "code": "=333="
+  },
+  "UNTRUE": {
+   "code": "XX3XX"
+  },
+  "WAKE UP": {
+   "code": ",-6SL"
+  },
+  "WANT": {
+   "code": "G-9"
+  },
+  "WAR": {
+   "code": "SFA@D:"
+  },
+  "WATCHTOWER": {
+   "code": "E-I6IE4"
+  },
+  "WATER": {
+   "code": "595959"
+  },
+  "WEAK": {
+   "code": ",9=5'"
+  },
+  "WEEK": {
+   "code": ";B-,-"
+  },
+  "WHAT": {
+   "code": "?7"
+  },
+  "WHEN": {
+   "code": "?;B"
+  },
+  "WHERE": {
+   "code": "?--"
+  },
+  "WHICH": {
+   "code": "?1=\""
+  },
+  "WHO": {
+   "code": "?L"
+  },
+  "WHY": {
+   "code": "?O["
+  },
+  "WISDOM": {
+   "code": "GC[O"
+  },
+  "WISE": {
+   "code": "GC[O"
+  },
+  "WITH": {
+   "code": "\"WR1"
+  },
+  "WOMAN": {
+   "code": "R"
+  },
+  "WORRY": {
+   "code": "GA'A'"
+  },
+  "WORSEN": {
+   "code": "=7-"
+  },
+  "WOW": {
+   "code": "I7I"
+  },
+  "WRITE": {
+   "code": "(111"
+  },
+  "YEAR": {
+   "code": ";B[O"
+  },
+  "YES": {
+   "code": "5I"
+  },
+  "YOU": {
+   "code": "LO"
+  },
+  "YOUNG": {
+   "code": "@QI"
+  },
+  "^": {
+   "code": "3333333333333333333333333333333333"
+  },
+  "¿": {
+   "code": "5I"
+  },
+  "÷": {
+   "code": "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+  }
+ }
+}
