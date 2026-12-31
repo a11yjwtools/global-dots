@@ -159,7 +159,10 @@
    "code": "F_-'"
   },
   "DEVIL": {
-   "code": "E35P"
+   "code": "4-91",
+   "flag": "revised",
+   "since": "2026-12-31",
+   "until": "2027-01-30"
   },
   "DIE": {
    "code": "_-'"
@@ -537,7 +540,7 @@
    "code": "X"
   },
   "SATAN": {
-   "code": "4-93",
+   "code": "4-91",
    "flag": "revised",
    "since": "2026-12-31",
    "until": "2027-01-30"
@@ -725,8 +728,20 @@
   "YOUNG": {
    "code": "@QI"
   },
+  "^": {
+   "code": "3333333333333333333333333333333333",
+   "flag": "new",
+   "since": "2026-12-31",
+   "until": "2027-01-30"
+  },
   "¿": {
    "code": "5I"
+  },
+  "÷": {
+   "code": "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+   "flag": "new",
+   "since": "2026-12-31",
+   "until": "2027-01-30"
   }
  }
 }
