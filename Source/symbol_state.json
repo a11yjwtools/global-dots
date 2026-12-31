@@ -45,7 +45,10 @@
    "code": "GZ!"
   },
   "ANIMAL": {
-   "code": "@63Q"
+   "code": "]34A",
+   "flag": "revised",
+   "since": "2026-12-31",
+   "until": "2027-01-30"
   },
   "ANXIOUS": {
    "code": "GA'A'"
@@ -218,9 +221,6 @@
   "FOREVER": {
    "code": ";B333O333O"
   },
-  "FORGET": {
-   "code": "G<''"
-  },
   "FORGIVE": {
    "code": "!//I"
   },
@@ -264,7 +264,10 @@
    "code": "8'R,><',0"
   },
   "HAPPY": {
-   "code": "GC<>"
+   "code": "G<>",
+   "flag": "revised",
+   "since": "2026-12-31",
+   "until": "2027-01-30"
   },
   "HEALTHY": {
    "code": "H=J"
@@ -525,13 +528,19 @@
    "code": "()()"
   },
   "SAD": {
-   "code": "GCS:"
+   "code": "GS:",
+   "flag": "revised",
+   "since": "2026-12-31",
+   "until": "2027-01-30"
   },
   "SAME": {
    "code": "X"
   },
   "SATAN": {
-   "code": "E35P"
+   "code": "4-93",
+   "flag": "revised",
+   "since": "2026-12-31",
+   "until": "2027-01-30"
   },
   "SAY": {
    "code": "G33"
