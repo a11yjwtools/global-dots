@@ -6,7 +6,7 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency:
@@ -24,6 +24,13 @@ jobs:
         with:
           python-version: '3.12'
       - run: python build_site.py
+      # Remember which symbols were seen, so New/Revised labels last a month (see README)
+      - name: Save symbol memory
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Source/symbol_state.json
+          git diff --cached --quiet || (git commit -m "Update New/Revised symbol memory [skip ci]" && git push)
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
