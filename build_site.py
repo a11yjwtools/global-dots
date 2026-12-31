@@ -234,7 +234,7 @@ def main():
     symbols = []
     for word, code in read_rules():
         info = meanings.get(word, {})
-        category = info.get("category") or ("word" if is_word(word) else "punctuation")
+        category = info.get("category") or ("word" if is_word(word) and not word.isdigit() else "punctuation")   # 0-9 are numbers, not words
         english = info.get("english") or default_english(word)
         symbols.append({"word": word, "code": code, "english": english, "category": category, "tr": {}})
 

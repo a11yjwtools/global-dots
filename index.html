@@ -492,13 +492,15 @@ const toMask = ch => TABLE.indexOf(ch);
 const toChar = m => TABLE[m];
 const dotsOf = ch => { const m = toMask(ch); if (m < 0) return '?'; let d = ''; for (let i = 0; i < 6; i++) if (m & (1 << i)) d += (i + 1); return d || '–'; };
 const dotsStr = s => [...s].map(dotsOf).join(' ');
+// Sentence case: the first letter of every dictionary entry is a capital, whatever the dictionary file says (ALL-CAPS entries are lower-cased first)
+const sc = s => { s = String(s ?? ''); if (!s) return s; if (s.length > 1 && s === s.toUpperCase() && s !== s.toLowerCase()) s = s.toLowerCase(); return s.charAt(0).toUpperCase() + s.slice(1); };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const $ = id => document.getElementById(id);
 const normCode = s => String(s || '').toUpperCase().replace(/[^ -_]/g, '').replace(/ /g, '');
 const slug = w => String(w).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || ('u' + [...String(w)].map(c => c.codePointAt(0).toString(16)).join('-'));
 const idFor = (word, cat) => cat === 'punctuation' ? 'p-' + [...String(word)].map(c => c.codePointAt(0).toString(16)).join('-') : slug(word);
-const isWord = w => /^[A-Z0-9]+$/.test(w);
-const DIGITS = { A: '1', B: '2', C: '3', D: '4', E: '5', F: '6', G: '7', H: '8', I: '9', J: '0' };
+const isWord = w => /^[A-Z0-9]+$/.test(w) && !/^[0-9]+$/.test(w);   // 0-9 are numbers, not words
+let DIGITS = { A: '1', B: '2', C: '3', D: '4', E: '5', F: '6', G: '7', H: '8', I: '9', J: '0' };   // replaced by the digit rules in rules.txt (see buildDigits)
 const SPECIAL = { HOLYSPIRIT: 'holy spirit', HOWMANY: 'how many', TIMEPASSING: 'time passing', JEHOVAHSWITNESSES: "Jehovah's Witnesses", KINGDOMHALL: 'Kingdom Hall' };
 const PROPER = ['JEHOVAH', 'JESUS', 'ADAM', 'EVE', 'SATAN', 'TIMOTHY', 'REVELATION', 'BIBLE', 'HEAVEN', 'PARADISE'];
 const defaultEnglish = w => !isWord(w) ? w : SPECIAL[w] || (PROPER.includes(w) ? w[0] + w.slice(1).toLowerCase() : w.toLowerCase());
@@ -682,11 +684,22 @@ async function saveFiles(changes, done) {
 // ================= lookup =================
 let byCode = new Map(), maxLen = 1;
 function reindex() {
+  buildDigits();
   byCode = new Map(); maxLen = 1;
   const sorted = [...symbols].sort((a, b) => (a.category === 'punctuation') - (b.category === 'punctuation') || a.english.localeCompare(b.english));
   for (const s of sorted) { if (!byCode.has(s.code)) byCode.set(s.code, []); byCode.get(s.code).push(s); maxLen = Math.max(maxLen, s.code.length); }
 }
-function numberAt(str, i) { if (str[i] !== '#') return null; let j = i + 1, out = ''; while (j < str.length && DIGITS[str[j]]) { out += DIGITS[str[j]]; j++; } return out ? { len: j - i, text: out } : null; }
+// Digits are written in rules.txt as  1 [3]=#L  (number sign + one cell). A run of digit cells after one # is a number (#AB = 12); a new # also continues it (#A#B = 12).
+function buildDigits() {
+  const m = {};
+  symbols.forEach(s => { if (/^[0-9]$/.test(s.word) && s.code.length === 2 && s.code[0] === '#') m[s.code[1]] = s.word; });
+  if (Object.keys(m).length) DIGITS = m;
+}
+function numberAt(str, i) {
+  let j = i, out = '';
+  while (str[j] === '#' && DIGITS[str[j + 1]]) { j++; while (j < str.length && DIGITS[str[j]]) { out += DIGITS[str[j]]; j++; } }
+  return out ? { len: j - i, text: out } : null;
+}
 function segment(str) {
   const segs = [];
   for (const tok of str.split(' ')) {
@@ -996,18 +1009,19 @@ function translateNow() {
       const pick = Math.min(choice[si] || 0, s.syms.length - 1);
       const v = vern(s.syms[pick], lang); piece = v.text; if (!v.ok) { cls = 'miss'; missing++; }
       if (s.syms.length > 1) {
-        const opts = s.syms.map((x, k) => { const vx = vern(x, lang); return `<button class="mopt" data-seg="${si}" data-k="${k}" aria-pressed="${k === pick}">${esc(vx.text)}</button>`; }).join(`<span class="or">${t('or')}</span>`);
+        const opts = s.syms.map((x, k) => { const vx = vern(x, lang); return `<button class="mopt" data-seg="${si}" data-k="${k}" aria-pressed="${k === pick}">${esc(sc(vx.text))}</button>`; }).join(`<span class="or">${t('or')}</span>`);
         multi += `<li>${cellsSVG(s.code, 30)}${opts}</li>`;
       }
-      en = s.syms.map(x => esc(x.english)).join(` <span style="color:var(--muted)">${t('or')}</span> `);
+      en = s.syms.map(x => esc(sc(x.english))).join(` <span style="color:var(--muted)">${t('or')}</span> `);
       status = v.ok ? `<span class="pill ok">${t('pill_found')}</span>` : `<span class="pill warn">${t('pill_missing')}</span>`;
       if (s.syms.length > 1) status += ` <span class="pill warn">${t('pill_meanings', { n: s.syms.length })}</span>`;
     }
     const isP = s.syms && s.syms[0].category === 'punctuation';
-    let shown = cls ? `<span class="${cls}">${esc(piece)}</span>` : esc(piece);
+    const pc = sentence ? piece : sc(piece);
+    let shown = cls ? `<span class="${cls}">${esc(pc)}</span>` : esc(pc);
     if (s.syms && s.syms.length > 1) { const pick = Math.min(choice[si] || 0, s.syms.length - 1); shown += `<span class="alts"> (${s.syms.filter((_, k) => k !== pick).map(x => esc(vern(x, lang).text)).join(' / ')})</span>`; }
     sentence += (sentence && !isP && ui !== 'zh' ? ' ' : '') + shown;
-    const vtext = s.syms ? s.syms.map(x => { const v = vern(x, lang); return v.ok ? esc(v.text) : `<i style="color:var(--warn)">${esc(x.english)}</i>`; }).join(' / ') : esc(piece);
+    const vtext = s.syms ? s.syms.map(x => { const v = vern(x, lang); return v.ok ? esc(sc(v.text)) : `<i style="color:var(--warn)">${esc(sc(x.english))}</i>`; }).join(' / ') : esc(piece);
     const fl = s.syms ? flagOf(s.syms) : '';
     rows += `<tr><td class="tcell">${cellsLineSVG(s.code, 36, fl)}</td>${ui !== 'en' ? `<td><b>${vtext}</b></td>` : ''}<td>${en}${flagPill(fl)}</td></tr>`;
   });
@@ -1057,7 +1071,7 @@ function renderBrowse() {
     const fl = flagOf(g.syms);
     const meanings = g.syms.map(s => {
       const v = vern(s, lang);
-      return `<div class="mean"><div class="en">${esc(s.english)}</div>${lang !== 'E' && s.category !== 'punctuation' ? `<div class="vn ${v.ok ? '' : 'miss'}">${v.ok ? esc(v.text) : t('no_tr')}</div>` : ''}</div>`;
+      return `<div class="mean"><div class="en">${esc(sc(s.english))}</div>${lang !== 'E' && s.category !== 'punctuation' ? `<div class="vn ${v.ok ? '' : 'miss'}">${v.ok ? esc(sc(v.text)) : t('no_tr')}</div>` : ''}</div>`;
     }).join(`<div class="mor">${t('or')}</div>`);
     const edits = canEdit ? g.syms.map(s => `<button class="btn small ghost" data-edit="${esc(s.id)}">Edit${g.syms.length > 1 ? ': ' + esc(s.english) : ''}</button>`).join('') : '';
     return `<article class="sym${g.code.length > 6 ? ' wide' : ''}"><div class="art">${cellsLineSVG(g.code, 44, fl)}</div><div class="body">${fl ? `<div class="flagrow">${flagPill(fl)}</div>` : ''}${meanings}
@@ -1259,7 +1273,7 @@ $('langList').addEventListener('click', async e => {
 let learnDone = false;
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const wordSyms = () => symbols.filter(s => s.category !== 'punctuation');
-const meaning = s => s.category === 'punctuation' ? s.english : vern(s, dictCode()).text;
+const meaning = s => sc(s.category === 'punctuation' ? s.english : vern(s, dictCode()).text);
 function exampleRow(s, size = 34) {
   return `<div class="ex">${cellsSVG(s.code, size)}<div class="exm"><b>${esc(meaning(s))}</b><span>${cellsWord(s.code.length)} · ${t('dots_lc')} ${esc(dotsStr(s.code))}</span></div></div>`;
 }
@@ -1301,7 +1315,7 @@ function renderLearn() {
   $('exSentence').innerHTML = sequence(stop ? [...parts, stop] : parts, t('dashed'));
   // numbers
   $('exDigits').innerHTML = `<div class="digit">${cellSVG('#', 34)}<b>#</b><small>${t('dots_lc')} 3456</small></div>` +
-    '1234567890'.split('').map(d => { const L = 'JABCDEFGHI'[+d]; return `<div class="digit">${cellsSVG('#' + L, 30)}<b>${d}</b></div>`; }).join('');
+    '1234567890'.split('').map(d => { const sym = symbols.find(x => x.word === d && /^#.$/.test(x.code)); const cell = sym ? sym.code[1] : 'JABCDEFGHI'[+d]; return `<div class="digit">${cellsSVG(cell, 30)}<b>${d}</b></div>`; }).join('');
 }
 
 // ================= views =================
