@@ -745,8 +745,8 @@
 1 [?]=? -
 1 [-]=3 -
 1 [:]=K -
-1 [ABRAHAM]=8'P73G,0 -
-1 [ADAM]=8'P--[O,0 -
+1 [ABRAHAM]=8'P'73G,0 -
+1 [ADAM]=8'P'--[O,0 -
 1 [AGAINST]=Y3& -
 1 [ALIVE]=::SS -
 1 [ALL]=&XXXY -
@@ -758,7 +758,7 @@
 1 [ANIMAL]=]34A -
 1 [ANALYZE]=G(64 -
 1 [ANXIOUS]=GA'A' -
-1 [ASSEMBLY HALL]=PCC?-==== -
+1 [ASSEMBLY HALL]=PCC?==== -
 1 [ASK]=G33? -
 1 [BAD]=E' -
 1 [BAPTISM]=59L59 -
@@ -766,7 +766,7 @@
 1 [BEAUTIFUL]=@!ZA -
 1 [BEGINNING]=&9I -
 1 [BEGIN]=&9I -
-1 [BETHEL]=PCC?-==== -
+1 [BETHEL]=PCC?==== -
 1 [BIBLE]=E-I= -
 1 [BIRTH]=R-9 -
 1 [BLESSING]==EE -
@@ -781,11 +781,11 @@
 1 [CHILD]=2 -
 1 [CLEAN]=K/I -
 1 [COMPASSION]=!"1Z -
-1 [CONGREGATION]=&XY-LLL-==== -
+1 [CONGREGATION]=&XY==== -
 1 [CONTINUE]=-3-3 -
 1 [COURAGEOUS]=H=J -
 1 [DAUGHTER]=8 -
-1 [DAVID]=8'PG3IE3IE,0 -
+1 [DAVID]=8'P'G3IE3IE,0 -
 1 [DAY]=;B9C5 -
 1 [DEATH]=_-' -
 1 [DEAD]=_-' -
@@ -796,7 +796,7 @@
 1 [DEVIL]=4-91 -
 1 [DIE]=_-' -
 1 [DIFFERENT]=WXR -
-1 [DIRTY]=**5 -
+
 1 [DO-WHAT]=?GVV -
 1 [DO]=GVV -
 1 [EARTH]=--[O -
@@ -804,7 +804,7 @@
 1 [EMPATHY]=!"1Z -
 1 [END]=E5Y -
 1 [EQUAL]=X -
-1 [EVE]=8'R--[O,0 -
+1 [EVE]=8'R'--[O,0 -
 1 [FAIR]='FD, -
 1 [FAITH]=73G -
 1 [FALSE]=XX3XX -
@@ -827,7 +827,7 @@
 1 [GO]=333O -
 1 [GRATITUDE]=!I -
 1 [GROUP]=&XY -
-1 [HANNAH]=8'R,><',0 -
+1 [HANNAH]=8'R',><',0 -
 1 [HAPPY]=G<> -
 1 [HEALTHY]=H=J -
 1 [HEAVEN]=--CEIC -
@@ -844,12 +844,12 @@
 1 [IMPROVE]=-7= -
 1 [INFORM]=G33HH -
 1 [I]=L[ -
-1 [JEHOVAH’S WITNESSES]=LLL-==== -
+1 [JEHOVAH’S WITNESSES]=LLL==== -
 1 [JEHOVAH]===== -
 1 [JESUS]=K=== -
 1 [JUSTICE]='FD, -
 1 [KILL]=F_-' -
-1 [KINGDOM HALL]=PCC?-==== -
+1 [KINGDOM HALL]=PCC?==== -
 1 [KINGDOM]=--()() -
 1 [KING]=()() -
 1 [KNOW]=GC= -
@@ -940,7 +940,7 @@
 1 [SUPPORT]=G-=- -
 1 [TEACHER]=LGCCO -
 1 [TEACH]=GCCO -
-1 [TEMPLE]=PCC?-==== -
+1 [TEMPLE]=PCC?==== -
 1 [THANK YOU]=!I -
 1 [THANK]=!I -
 1 [THINK]=G@@@ -
